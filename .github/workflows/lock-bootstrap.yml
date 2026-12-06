@@ -1,0 +1,20 @@
+name: Verificar lockfile inicial
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lock-bootstrap.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.13.0
+      - name: Resolver dependencias desde cero
+        run: |
+          printf '%s\n' '{"name":"soundlab-3d","version":"1.0.0","private":true,"type":"module","dependencies":{"three":"0.180.0","chart.js":"4.5.1"},"devDependencies":{"vite":"7.3.7","typescript":"5.9.3","@types/three":"0.180.0"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          gzip -n -c package-lock.json | base64 -w 300 | sed 's/^/SOUNDLAB_LOCK /'
