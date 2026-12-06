@@ -1,0 +1,62 @@
+.workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 292px);
+  align-items: start;
+}
+#viewport { min-height: clamp(510px, 59vh, 760px); }
+.scene-card:fullscreen #viewport { min-height: 0; }
+.scene-readout {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.scene-readout span { white-space: nowrap; }
+.scene-tags { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.scene-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  padding: 3px 8px;
+  border-color: #839cb15c;
+  background: #101923e6;
+  color: #e7f3fd;
+  font-size: 11px;
+  white-space: nowrap;
+}
+#tour { z-index: 2; }
+.inspection {
+  padding: 13px 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 13px;
+  background: #18222e;
+}
+.inspection[hidden] { display: none; }
+.inspection p { max-width: 72ch; color: var(--muted); margin: 4px 0 9px; }
+.inspection dl { display: flex; flex-wrap: wrap; gap: 8px 17px; margin: 0; }
+.inspection dt { color: #b8c7d8; font-size: 11px; }
+.inspection dd { margin: 0; font-variant-numeric: tabular-nums; }
+.inspection-actions { display: flex; flex-wrap: wrap; align-content: start; gap: 6px; }
+.animation-legend { padding: 10px 14px; }
+.animation-legend dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+.animation-legend dt { font-weight: 650; }
+.animation-legend dd, .animation-legend p { color: var(--muted); margin: 0; }
+.motion-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 11px; }
+.motion-controls button[aria-pressed=true], #section-view[aria-pressed=true] { background: #27425b; border-color: #76add6; }
+.equations { display: grid; gap: 8px; padding: 12px; margin: 10px 0; border: 1px solid #3b4a5c; border-radius: 8px; background: #101720; color: #e3f2ff; overflow-x: auto; }
+.equations math { font-size: clamp(15px, 1.4vw, 20px); }
+.academic p { line-height: 1.65; max-width: 78ch; }
+@media (min-width: 910px) { .controls { position: sticky; top: 10px; } }
+@media (max-width: 850px) {
+  .scene-bar { flex-wrap: wrap; }
+  .scene-readout { order: 3; width: 100%; }
+  .inspection { grid-template-columns: 1fr; }
+}
+@media (max-width: 690px) {
+  .workspace { grid-template-columns: 1fr; }
+  #viewport { min-height: 380px; }
+  .scene-tag { padding: 2px 5px; font-size: 10px; }
+  .animation-legend dl { grid-template-columns: 1fr; }
+}

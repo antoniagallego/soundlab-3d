@@ -77,4 +77,5 @@ Las pruebas automatizadas cubren el modelo eléctrico, el movimiento y brillo de
 
 `python tests/audit_physics.py` compara el modelo con un cálculo independiente por fasores y guarda las diferencias en `.verification/auditoria-final/comparaciones.csv`. Con la compilación de producción servida por `npm run preview`, `python tests/audit_browser.py` compara los datos de las gráficas con el mismo cálculo.
 
-La instalación de dependencias y la compilación se comprobaron desde PowerShell con una caché temporal. El workflow instala en un entorno nuevo a partir del lockfile.
+El lockfile quedó verificado con `npm ci` en un entorno limpio de GitHub Actions. Usa `npm ci` también en local para instalar las mismas versiones.
+
