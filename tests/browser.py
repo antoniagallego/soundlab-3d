@@ -137,7 +137,8 @@ with sync_playwright() as playwright:
     page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
     page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    expect(page.locator(".equations math")).to_have_count(6)
+    expect(page.locator(".formula-group")).to_have_count(6)
+    expect(page.locator(".equations math")).to_have_count(15)
     page.screenshot(path=screenshots / "soundlab-movil.png", full_page=True, timeout=30000)
     assert not errors, errors
     print("Recorrido y vista móvil verificados.", flush=True)

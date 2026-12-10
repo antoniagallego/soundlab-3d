@@ -45,8 +45,16 @@
 .animation-legend dd, .animation-legend p { color: var(--muted); margin: 0; }
 .motion-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 11px; }
 .motion-controls button[aria-pressed=true], #section-view[aria-pressed=true] { background: #27425b; border-color: #76add6; }
-.equations { display: grid; gap: 8px; padding: 12px; margin: 10px 0; border: 1px solid #3b4a5c; border-radius: 8px; background: #101720; color: #e3f2ff; overflow-x: auto; }
+.equations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.formula-group { min-width: 0; padding: 12px; border: 1px solid #3b4a5c; border-radius: 8px; background: #101720; }
+.formula-group h4 { margin: 0 0 10px; color: #e3f2ff; }
+.formula + .formula { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.formula h5 { margin: 0; font-size: inherit; }
+.formula math { margin: 6px 0; color: #e3f2ff; }
+.formula details { border: 0; padding: 0; }
+.formula details ul { padding-left: 1.25em; margin: 6px 0; color: var(--muted); }
 .equations math { font-size: clamp(15px, 1.4vw, 20px); }
+@media (max-width: 690px) { .equations { grid-template-columns: minmax(0, 1fr); } }
 .academic p { line-height: 1.65; max-width: 78ch; }
 @media (min-width: 910px) { .controls { position: sticky; top: 10px; } }
 @media (max-width: 850px) {
